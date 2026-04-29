@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — NeuroScan AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar-landing" id="navbar">
+  <a class="nav-logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9.5 2a6 6 0 0 1 4 10.58V20a2 2 0 0 1-4 0v-7.42A6 6 0 0 1 9.5 2z"/>
+      <path d="M14.5 2a6 6 0 0 0-4 10.58"/><path d="M9 12h6"/>
+    </svg>
+    NeuroScan AI
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="/">Home</a>
+    {% if user %}
+      <a class="btn-primary btn-sm" href="{{ url_for('dashboard') }}">Dashboard</a>
+    {% else %}
+      <a class="btn-outline btn-sm" href="{{ url_for('login') }}">Sign In</a>
+      <a class="btn-primary btn-sm" href="{{ url_for('register') }}">Get Started</a>
+    {% endif %}
+  </div>
+</nav>
+
+<!-- Hero -->
+<section style="padding:8rem 2rem 4rem;background:var(--color-bg);text-align:center">
+  <h1 class="hero-title" style="margin-bottom:1rem">About <span class="gradient-text">NeuroScan AI</span></h1>
+  <p style="font-size:1.125rem;color:var(--color-text-muted);max-width:620px;margin:0 auto">
+    A final-year university project exploring the application of deep learning to brain tumour detection and classification.
+  </p>
+</section>
+
+<!-- Project Overview -->
+<section class="section section-dark">
+  <div style="max-width:800px;margin:0 auto">
+    <h2 class="section-title fade-in-up" style="margin-bottom:2rem">Project Overview</h2>
+    <div style="display:flex;flex-direction:column;gap:1.25rem;color:var(--color-text-muted);line-height:1.8;font-size:1rem">
+      <p class="fade-in-up stagger-1">
+        NeuroScan AI is a web-based system developed as a final-year university project. It integrates a
+        deep learning classification pipeline trained on the Kaggle Brain Tumour MRI Dataset and a
+        U-Net segmentation model trained on the BraTS 2023 benchmark dataset. The system aims to
+        demonstrate how modern AI techniques can assist in the preliminary screening of MRI scans.
+      </p>
+      <p class="fade-in-up stagger-2">
+        The classification pipeline uses <strong style="color:var(--color-text)">MobileNetV2</strong>,
+        a lightweight convolutional neural network pretrained on ImageNet and fine-tuned using
+        two-phase transfer learning. In Phase 1, the base model is frozen and only the classifier
+        head is trained. In Phase 2, the last 30 layers are progressively unfrozen to allow
+        domain-specific fine-tuning, achieving higher accuracy than training from scratch.
+      </p>
+      <p class="fade-in-up stagger-3">
+        The segmentation model is a standard <strong style="color:var(--color-text)">U-Net</strong>
+        architecture with skip connections, trained using a combined focal-dice loss function
+        specifically designed to handle the extreme class imbalance between tumour and healthy brain
+        tissue pixels. The web interface is built with <strong style="color:var(--color-text)">Flask</strong>,
+        uses <strong style="color:var(--color-text)">SQLite</strong> for user data persistence,
+        and runs entirely as a local Python application with no external API dependencies.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture -->
+<section class="section" style="background:#f8fafc">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="section-header">
+      <h2 class="section-title" style="color:#111827">Architecture</h2>
+      <div class="section-underline"></div>
+    </div>
+    <div class="arch-flow fade-in-up">
+      <div class="arch-box">Input MRI<br><small style="color:#6b7280">JPG / PNG</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">Preprocessing<br><small style="color:#6b7280">128×128 · normalise</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">MobileNetV2<br><small style="color:#6b7280">Transfer Learning</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">Feature Extraction<br><small style="color:#6b7280">GlobalAvgPool</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">Softmax Output<br><small style="color:#6b7280">4 Classes</small></div>
+    </div>
+    <div class="arch-flow fade-in-up stagger-2" style="margin-top:1rem">
+      <div class="arch-box">Input MRI<br><small style="color:#6b7280">Grayscale</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">U-Net Encoder<br><small style="color:#6b7280">64–1024 filters</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">Bottleneck<br><small style="color:#6b7280">1024 channels</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">U-Net Decoder<br><small style="color:#6b7280">Skip connections</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">Sigmoid Mask<br><small style="color:#6b7280">Binary segmentation</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tech stack -->
+<section class="section section-dark">
+  <div style="max-width:800px;margin:0 auto">
+    <div class="section-header">
+      <h2 class="section-title">Technology Stack</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem" class="fade-in-up">
+      {% for tech, desc in [
+        ('Python 3.11+', 'Core language'),
+        ('TensorFlow / Keras', 'Deep learning framework'),
+        ('Flask', 'Web framework'),
+        ('SQLite', 'Database'),
+        ('BraTS 2023', 'Segmentation dataset'),
+        ('Kaggle MRI Dataset', 'Classification dataset'),
+        ('MobileNetV2', 'Transfer learning backbone'),
+        ('U-Net', 'Segmentation architecture'),
+        ('scikit-learn', 'Metrics & preprocessing'),
+      ] %}
+      <div class="card" style="padding:1rem;text-align:center">
+        <div style="font-weight:600;color:var(--color-accent);margin-bottom:.25rem;font-size:.9rem">{{ tech }}</div>
+        <div style="font-size:.8rem;color:var(--color-text-muted)">{{ desc }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Limitations -->
+<section class="section" style="background:#f8fafc">
+  <div style="max-width:800px;margin:0 auto">
+    <div class="alert alert-warning fade-in-up" style="margin-bottom:1.5rem;align-items:flex-start">
+      <span style="font-size:1.3rem;margin-top:.1rem">⚠</span>
+      <div>
+        <strong>Known Limitations</strong>
+        <ul style="margin-top:.5rem;padding-left:1.2rem;line-height:1.9;font-size:.875rem">
+          <li>Classification accuracy depends on image quality and scan modality</li>
+          <li>The model was trained on a limited dataset and may not generalise to all MRI scanners</li>
+          <li>The segmentation model currently shows low sensitivity — further training is required</li>
+          <li>Only 2D single-slice analysis is supported; 3D volumetric analysis is not implemented</li>
+          <li>The system does not support DICOM format directly — conversion to PNG/JPG is required</li>
+          <li>Results may be unreliable on low-contrast, blurry, or non-standard MRI images</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Disclaimer -->
+<section class="section section-dark">
+  <div style="max-width:700px;margin:0 auto">
+    <div style="border:2px solid var(--color-danger);border-radius:var(--radius);padding:1.5rem;text-align:center" class="fade-in-up">
+      <div style="font-size:2rem;margin-bottom:.75rem">🚫</div>
+      <h3 style="color:var(--color-danger);margin-bottom:.75rem">Educational Use Only</h3>
+      <p style="color:var(--color-text-muted);line-height:1.7;font-size:.9rem">
+        NeuroScan AI is a student project created for educational and research purposes.
+        It is <strong>not a certified medical device</strong> and must not be used for
+        clinical diagnosis, treatment planning, or any medical decision-making.
+        Always consult a qualified medical professional for any health concerns.
+      </p>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="/" class="btn-primary">← Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

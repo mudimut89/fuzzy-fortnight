@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Embedded Python runtime (python.exe lives in project root)
+DLLs/
+Doc/
+Lib/
+Scripts/
+include/
+libs/
+*.dll
+*.exe
+*.lib
+*.pdb
+NEWS.txt
+LICENSE.txt
+pyvenv.cfg
+
+# Virtual environment
+venv/
+env/
+.venv/
+medseg_env/
+
+# Data (too large for GitHub)
+data/
+*.nii
+*.nii.gz
+*.zip
+
+# Trained models (too large)
+models/checkpoints/*.keras
+models/checkpoints/*.h5
+models/checkpoints/*.png
+models/checkpoints/*.log
+models/checkpoints/*.csv
+
+# Results / uploads (user data)
+results/
+instance/
+
+# Database files
+*.db
+
+# Environment secrets
+.env
+*.env
+
+# IDE / Claude memory
+.vscode/
+.idea/
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & generated outputs
+*.log
+*.csv
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local

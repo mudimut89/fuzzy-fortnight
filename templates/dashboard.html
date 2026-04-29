@@ -1,0 +1,168 @@
+{% extends "base_app.html" %}
+{% block title %}Dashboard — NeuroScan AI{% endblock %}
+
+{% block content %}
+<!-- Topbar -->
+<div class="topbar">
+  <div class="topbar-left">
+    <h1>Good <span id="time-greeting">day</span>, {{ user.username }}!</h1>
+    <p id="current-date" class="text-muted"></p>
+  </div>
+  <div class="topbar-right">
+    {% if model_loaded %}
+      <span class="badge badge-success">● Model Ready</span>
+    {% else %}
+      <span class="badge badge-warning">⚠ Demo Mode</span>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-card-icon">📊</div>
+    <div class="stat-card-number">{{ stats.total }}</div>
+    <div class="stat-card-label">Total Scans</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon">🔴</div>
+    <div class="stat-card-number" style="color:var(--color-danger)">{{ stats.tumors_found }}</div>
+    <div class="stat-card-label">Tumours Found</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon">✅</div>
+    <div class="stat-card-number" style="color:var(--color-success)">{{ stats.clear }}</div>
+    <div class="stat-card-label">Clear Scans</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon">📅</div>
+    <div class="stat-card-number" style="color:var(--color-accent)">{{ stats.this_week }}</div>
+    <div class="stat-card-label">This Week</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+  <!-- Quick Action -->
+  <div class="card">
+    <div class="card-header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" width="18" height="18">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      New Analysis
+    </div>
+    <div style="border:2px dashed var(--color-border);border-radius:var(--radius-sm);padding:2rem;text-align:center;cursor:pointer;transition:all .2s"
+         onclick="window.location='{{ url_for('analyze') }}'"
+         onmouseenter="this.style.borderColor='var(--color-accent)'"
+         onmouseleave="this.style.borderColor='var(--color-border)'">
+      <div style="font-size:2.5rem;margin-bottom:.5rem">🧠</div>
+      <div style="font-weight:500;color:var(--color-text-muted)">Click to upload an MRI scan</div>
+    </div>
+    <a class="btn-primary w-full mt-2" href="{{ url_for('analyze') }}" style="justify-content:center;margin-top:1rem">
+      Upload MRI Scan
+    </a>
+  </div>
+
+  <!-- Model status -->
+  <div class="card">
+    <div class="model-status-header {{ 'ready' if model_loaded else 'demo' }}">
+      <div class="model-status-dot {{ 'ready' if model_loaded else 'demo' }}"></div>
+      {% if model_loaded %}Model Ready{% else %}Demo Mode — Model Not Found{% endif %}
+    </div>
+    {% if model_loaded %}
+      <p style="font-size:.875rem;color:var(--color-text-muted);margin-bottom:.75rem">
+        The classification model is loaded and ready to analyse MRI scans.
+      </p>
+      <div style="font-size:.8rem;color:var(--color-text-muted)">
+        <strong style="color:var(--color-text)">Classes:</strong>
+        {% for name in class_names %}
+          <span class="badge badge-neutral" style="margin:.2rem">{{ name }}</span>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="font-size:.875rem;color:var(--color-text-muted);margin-bottom:.75rem">
+        No trained model was found. Results will be simulated until you train the model.
+      </p>
+      <p style="font-size:.8rem;color:var(--color-text-muted);margin-bottom:.5rem">Train with:</p>
+      <code style="display:block;font-size:.75rem;padding:.75rem;line-height:1.8;border-radius:var(--radius-sm)">
+        python train.py --mode classify<br>
+        &nbsp;&nbsp;--data-dir data/raw/kaggle_brain_tumor<br>
+        &nbsp;&nbsp;--epochs 50
+      </code>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Recent analyses -->
+<div class="card">
+  <div class="card-header" style="justify-content:space-between">
+    <span style="display:flex;align-items:center;gap:.5rem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" width="18" height="18">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+      Recent Analyses
+    </span>
+    {% if recent %}
+      <a href="{{ url_for('history') }}" class="btn-link">View all →</a>
+    {% endif %}
+  </div>
+
+  {% if recent %}
+  <div style="overflow-x:auto">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Filename</th>
+          <th>Prediction</th>
+          <th>Confidence</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in recent %}
+        <tr>
+          <td>
+            {% if item.upload_filename %}
+              <img class="thumbnail" src="{{ url_for('serve_uploads', filename=item.upload_filename) }}"
+                   alt="MRI" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="thumbnail-placeholder" style="display:none">MRI</div>
+            {% else %}
+              <div class="thumbnail-placeholder">MRI</div>
+            {% endif %}
+          </td>
+          <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ item.filename }}">
+            {{ item.filename or '—' }}
+          </td>
+          <td>
+            <span class="badge badge-{{ item.badge }}">{{ item.display_name }}</span>
+          </td>
+          <td>
+            {% set conf_pct = (item.confidence * 100) | round(1) %}
+            <span class="badge {{ 'badge-success' if conf_pct >= 80 else ('badge-warning' if conf_pct >= 60 else 'badge-danger') }}">
+              {{ conf_pct }}%
+            </span>
+          </td>
+          <td style="color:var(--color-text-muted);font-size:.8rem;white-space:nowrap">
+            {{ item.created_at[:10] if item.created_at else '—' }}
+          </td>
+          <td>
+            {% if item.uuid %}
+              <a href="{{ url_for('result', uid=item.uuid) }}" class="btn-link" style="font-size:.8rem">View</a>
+            {% else %}—{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon">🔬</div>
+    <div class="empty-state-title">No analyses yet</div>
+    <div class="empty-state-desc">Upload your first MRI scan to get started.</div>
+    <a href="{{ url_for('analyze') }}" class="btn-primary">Start Analysing</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

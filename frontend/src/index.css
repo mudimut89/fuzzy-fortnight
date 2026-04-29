@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #0f172a;
+}
+
+.app-bg {
+  background:
+    radial-gradient(800px 400px at 10% 10%, rgba(14, 165, 233, 0.18), transparent 55%),
+    radial-gradient(700px 380px at 90% 20%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 50% 95%, rgba(16, 185, 129, 0.10), transparent 55%),
+    linear-gradient(180deg, #0b1220 0%, #0f172a 45%, #0b1220 100%);
+}
+
+.scan-line {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(14, 165, 233, 0.1) 50%,
+    transparent 100%
+  );
+  animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(14, 165, 233, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(14, 165, 233, 0.6); }
+}
+
+/* CSS Variables for new components */
+:root {
+  --blue:        #1a56db;
+  --blue-dark:   #1241a8;
+  --blue-light:  #ebf3ff;
+  --blue-mid:    #b5d4f4;
+
+  --green:       #0f9b6e;
+  --green-light: #e8faf4;
+
+  --red:         #dc2626;
+  --red-light:   #fef2f2;
+
+  --amber:       #b45309;
+  --amber-light: #fffbeb;
+
+  --text:        #111827;
+  --text2:       #4b5563;
+  --text3:       #9ca3af;
+
+  --border:      #e5e7eb;
+  --border2:     #d1d5db;
+
+  --surface:     #ffffff;
+  --bg:          #f3f4f6;
+  --bg2:         #f9fafb;
+
+  --radius:      10px;
+  --radius-sm:   7px;
+  --radius-xs:   5px;
+}

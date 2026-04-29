@@ -1,0 +1,157 @@
+{% extends "base_app.html" %}
+{% block title %}Analyse MRI — NeuroScan AI{% endblock %}
+
+{% block content %}
+<div class="topbar">
+  <div class="topbar-left">
+    <h1 class="page-title">Analyse MRI Scan</h1>
+    <p class="text-muted" style="font-size:.875rem">Upload a JPG or PNG MRI image for AI classification</p>
+  </div>
+  <div class="topbar-right">
+    {% if model_loaded %}
+      <span class="badge badge-success">● Model Ready</span>
+    {% else %}
+      <span class="badge badge-warning">⚠ Demo Mode</span>
+    {% endif %}
+  </div>
+</div>
+
+<div class="two-col-layout">
+  <!-- Left: upload form -->
+  <div>
+    <div class="card">
+      <form method="POST" action="{{ url_for('analyze') }}"
+            enctype="multipart/form-data" id="upload-form">
+
+        <!-- Drop zone -->
+        <div class="upload-zone" id="drop-zone">
+          <button type="button" class="upload-remove-btn" id="remove-btn">✕ Remove</button>
+          <img class="upload-preview" id="preview-img" src="" alt="Preview">
+          <div id="drop-text">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none"
+                 stroke="var(--color-accent)" stroke-width="1.5" style="margin:0 auto .75rem">
+              <path d="M9.5 2a6 6 0 0 1 4 10.58V20a2 2 0 0 1-4 0v-7.42A6 6 0 0 1 9.5 2z"/>
+              <path d="M14.5 2a6 6 0 0 0-4 10.58"/><path d="M9 12h6"/>
+            </svg>
+            <div class="upload-text">Drag &amp; drop your MRI image here</div>
+            <div class="upload-subtext">or click to browse files</div>
+          </div>
+          <div class="upload-file-info" style="display:none" id="file-info">
+            <div class="upload-file-name" id="file-name"></div>
+            <div class="upload-file-size" id="file-size"></div>
+          </div>
+        </div>
+
+        <input type="file" id="file-input" name="file" accept=".jpg,.jpeg,.png" style="display:none">
+        <div id="upload-error" style="display:none;color:var(--color-danger);font-size:.85rem;margin-top:.5rem"></div>
+
+        <!-- Mode selector -->
+        <div style="margin-top:1.5rem">
+          <label class="form-label">Analysis Mode</label>
+          <div class="mode-cards">
+            <label class="mode-card">
+              <input type="radio" name="mode" value="classify">
+              <div class="mode-icon">🧠</div>
+              <div class="mode-label">Classification</div>
+            </label>
+            <label class="mode-card">
+              <input type="radio" name="mode" value="segment">
+              <div class="mode-icon">🔬</div>
+              <div class="mode-label">Segmentation</div>
+            </label>
+            <label class="mode-card selected">
+              <input type="radio" name="mode" value="auto" checked>
+              <div class="mode-icon">⚡</div>
+              <div class="mode-label">Auto</div>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary w-full mt-3"
+                style="justify-content:center;margin-top:1.5rem" disabled>
+          Analyse Scan
+        </button>
+        <p style="text-align:center;font-size:.8rem;color:var(--color-text-dim);margin-top:.5rem">
+          Max 16 MB · JPG or PNG only
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right: info cards -->
+  <div style="display:flex;flex-direction:column;gap:1rem">
+    <div class="card">
+      <div class="card-header">📋 What to Expect</div>
+      <ol style="padding-left:1.25rem;color:var(--color-text-muted);font-size:.875rem;line-height:2">
+        <li>Select or drag an MRI scan image (JPG/PNG)</li>
+        <li>The image is resized to 128×128 and normalised</li>
+        <li>The AI model analyses and classifies the image</li>
+        <li>View your results with confidence scores instantly</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="card-header">📁 Supported Formats</div>
+      <div style="font-size:.875rem;color:var(--color-text-muted);line-height:1.8">
+        <p>✔ JPG / JPEG</p>
+        <p>✔ PNG</p>
+        <p style="margin-top:.5rem;font-size:.8rem">
+          Note: DICOM (.dcm) files must be converted to PNG/JPG first.
+          Maximum file size: <strong>16 MB</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">🖼 Sample Images</div>
+      <p style="font-size:.875rem;color:var(--color-text-muted);line-height:1.6">
+        Use images from the <strong>Kaggle Brain Tumour MRI Dataset</strong> or
+        <strong>BraTS 2023</strong> dataset for testing.
+        Export 2D PNG slices from NIfTI files using nibabel or MRIcron.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">🔒 Privacy</div>
+      <p style="font-size:.875rem;color:var(--color-text-muted);line-height:1.6">
+        Images are stored locally on this server and are never sent to any
+        external service or third party. Only you can view your results.
+      </p>
+    </div>
+
+    {% if not model_loaded %}
+    <div class="alert alert-warning">
+      ⚠ <span>Demo mode active — results will be randomly generated until the model is trained.</span>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="spinner-ring"></div>
+  <div class="loading-title">Analysing…</div>
+  <div class="loading-status" id="loading-status">Preprocessing image…</div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-shimmer"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+<script>
+  // Show file-info div when file is selected
+  document.addEventListener('DOMContentLoaded', () => {
+    const info = document.getElementById('file-info');
+    const fileInput = document.getElementById('file-input');
+    if (fileInput && info) {
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files.length > 0) {
+          info.style.display = 'block';
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}

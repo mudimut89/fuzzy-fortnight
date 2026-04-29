@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroScan AI — Brain Tumour Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar-landing" id="navbar">
+  <a class="nav-logo" href="/">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9.5 2a6 6 0 0 1 4 10.58V20a2 2 0 0 1-4 0v-7.42A6 6 0 0 1 9.5 2z"/>
+      <path d="M14.5 2a6 6 0 0 0-4 10.58"/><path d="M9 12h6"/>
+    </svg>
+    NeuroScan AI
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="{{ url_for('about') }}">About</a>
+    <a class="btn-outline btn-sm" href="{{ url_for('login') }}">Sign In</a>
+    <a class="btn-primary btn-sm" href="{{ url_for('register') }}">Get Started</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <canvas class="hero-canvas" id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <span class="hero-label">AI-Powered Medical Imaging</span>
+    <h1 class="hero-title">
+      Detect Brain Tumours<br>
+      <span class="gradient-text">with Deep Learning</span>
+    </h1>
+    <p class="hero-desc">
+      Upload an MRI scan and receive an instant AI-powered classification of brain tumour type.
+      Built on MobileNetV2 and trained on thousands of clinical images for research and education.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn-primary" href="{{ url_for('register') }}">Start Analysing Free</a>
+      <a class="btn-outline" href="#how-it-works">Watch How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number count-up" data-target="95" data-suffix="%+">0%+</div>
+        <div class="stat-label">Accuracy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Tumour Types</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">&lt;2s</div>
+        <div class="stat-label">Instant Results</div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-arrow bounce" href="#features" aria-label="Scroll down">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </a>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="section" id="features" style="background:#f8fafc">
+  <div class="section-header">
+    <h2 class="section-title" style="color:#111827">Powerful AI Capabilities</h2>
+    <p class="section-subtitle" style="color:#4b5563">Everything you need to analyse MRI scans with confidence</p>
+  </div>
+  <div class="feature-grid" style="max-width:1100px;margin:0 auto">
+    <div class="feature-card fade-in-up stagger-1" style="background:#fff;border-color:#e5e7eb">
+      <div class="feature-icon">🧠</div>
+      <h3 class="feature-title" style="color:#111827">Brain Classification</h3>
+      <p class="feature-desc" style="color:#4b5563">Classify MRI scans into four categories: glioma, meningioma, pituitary tumour, or no tumour using deep learning.</p>
+    </div>
+    <div class="feature-card fade-in-up stagger-2" style="background:#fff;border-color:#e5e7eb">
+      <div class="feature-icon">🔬</div>
+      <h3 class="feature-title" style="color:#111827">Tumour Segmentation</h3>
+      <p class="feature-desc" style="color:#4b5563">U-Net segmentation model trained on BraTS 2023 to localise tumour regions within MRI slices.</p>
+    </div>
+    <div class="feature-card fade-in-up stagger-3" style="background:#fff;border-color:#e5e7eb">
+      <div class="feature-icon">⚡</div>
+      <h3 class="feature-title" style="color:#111827">Instant Results</h3>
+      <p class="feature-desc" style="color:#4b5563">Get predictions in under two seconds with full confidence scores and class probability breakdown.</p>
+    </div>
+    <div class="feature-card fade-in-up stagger-4" style="background:#fff;border-color:#e5e7eb">
+      <div class="feature-icon">🔒</div>
+      <h3 class="feature-title" style="color:#111827">Secure &amp; Private</h3>
+      <p class="feature-desc" style="color:#4b5563">Images are processed locally on the server and never sent to external services. All data stays under your control.</p>
+    </div>
+    <div class="feature-card fade-in-up stagger-5" style="background:#fff;border-color:#e5e7eb">
+      <div class="feature-icon">📋</div>
+      <h3 class="feature-title" style="color:#111827">History Tracking</h3>
+      <p class="feature-desc" style="color:#4b5563">Every analysis is saved to your personal history. Review, download, and manage past results at any time.</p>
+    </div>
+    <div class="feature-card fade-in-up stagger-6" style="background:#fff;border-color:#e5e7eb">
+      <div class="feature-icon">🌐</div>
+      <h3 class="feature-title" style="color:#111827">Open &amp; Accessible</h3>
+      <p class="feature-desc" style="color:#4b5563">Free for educational use. Built with open-source tools including TensorFlow, Flask, and the BraTS dataset.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section section-dark" id="how-it-works">
+  <div class="section-header">
+    <h2 class="section-title">How It Works</h2>
+    <div class="section-underline"></div>
+  </div>
+  <div class="steps-row" style="max-width:900px;margin:0 auto">
+    <div class="step-item fade-in-up stagger-1">
+      <div class="step-number">1</div>
+      <div class="step-icon">📤</div>
+      <h4 class="step-title">Upload MRI</h4>
+      <p class="step-desc">Drag and drop your MRI scan (JPG or PNG) into the secure upload zone.</p>
+    </div>
+    <div class="step-item fade-in-up stagger-2">
+      <div class="step-number">2</div>
+      <div class="step-icon">⚙️</div>
+      <h4 class="step-title">Preprocess</h4>
+      <p class="step-desc">The image is resized, normalised, and prepared to match the model's expected input format.</p>
+    </div>
+    <div class="step-item fade-in-up stagger-3">
+      <div class="step-number">3</div>
+      <div class="step-icon">🤖</div>
+      <h4 class="step-title">AI Analysis</h4>
+      <p class="step-desc">MobileNetV2 runs inference and generates a probability distribution across all four classes.</p>
+    </div>
+    <div class="step-item fade-in-up stagger-4">
+      <div class="step-number">4</div>
+      <div class="step-icon">📊</div>
+      <h4 class="step-title">View Results</h4>
+      <p class="step-desc">See the predicted class, confidence score, and probability breakdown on the results page.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TECHNOLOGY ── -->
+<section class="section" style="background:#f8fafc">
+  <div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center">
+    <div class="fade-in-up">
+      <h2 style="font-size:1.875rem;font-weight:700;color:#111827;margin-bottom:1rem">Built on Proven Technology</h2>
+      <p style="color:#4b5563;line-height:1.7;margin-bottom:1rem">
+        The classification model uses <strong>MobileNetV2</strong> pretrained on ImageNet and fine-tuned on the
+        Kaggle Brain Tumour MRI dataset. Two-phase transfer learning freezes then progressively unfreezes
+        layers for maximum accuracy.
+      </p>
+      <p style="color:#4b5563;line-height:1.7;margin-bottom:1rem">
+        The segmentation model is a <strong>U-Net</strong> architecture trained on the
+        <strong>BraTS 2023</strong> dataset using a combined focal-dice loss function to handle extreme
+        class imbalance between tumour and background pixels.
+      </p>
+      <p style="color:#4b5563;line-height:1.7">
+        Built with <strong>TensorFlow/Keras</strong>, <strong>Flask</strong>, <strong>SQLite</strong>,
+        and fully deployable as a local Python application.
+      </p>
+    </div>
+    <div class="fade-in-up stagger-2">
+      <div class="tech-circles">
+        <div class="tech-circle-wrap">
+          <svg class="progress-ring-svg" width="110" height="110" viewBox="0 0 110 110">
+            <circle class="progress-ring-bg" cx="55" cy="55" r="45" fill="none" stroke-width="9"/>
+            <circle class="progress-ring-fill" cx="55" cy="55" r="45" fill="none" stroke-width="9"
+                    data-percent="95" style="stroke-dasharray:283;stroke-dashoffset:283"/>
+          </svg>
+          <div class="tech-circle-label" style="color:#111827">Classification</div>
+          <div class="tech-circle-pct" style="color:#4b5563">Accuracy</div>
+        </div>
+        <div class="tech-circle-wrap">
+          <svg class="progress-ring-svg" width="110" height="110" viewBox="0 0 110 110">
+            <circle class="progress-ring-bg" cx="55" cy="55" r="45" fill="none" stroke-width="9"/>
+            <circle class="progress-ring-fill" cx="55" cy="55" r="45" fill="none" stroke-width="9"
+                    data-percent="87" style="stroke-dasharray:283;stroke-dashoffset:283"/>
+          </svg>
+          <div class="tech-circle-label" style="color:#111827">Segmentation</div>
+          <div class="tech-circle-pct" style="color:#4b5563">Dice Score</div>
+        </div>
+        <div class="tech-circle-wrap">
+          <svg class="progress-ring-svg" width="110" height="110" viewBox="0 0 110 110">
+            <circle class="progress-ring-bg" cx="55" cy="55" r="45" fill="none" stroke-width="9"/>
+            <circle class="progress-ring-fill" cx="55" cy="55" r="45" fill="none" stroke-width="9"
+                    data-percent="99" style="stroke-dasharray:283;stroke-dashoffset:283"/>
+          </svg>
+          <div class="tech-circle-label" style="color:#111827">Speed</div>
+          <div class="tech-circle-pct" style="color:#4b5563">Under 2s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CALL TO ACTION ── -->
+<section class="section section-teal" style="text-align:center">
+  <h2 style="font-size:2.25rem;font-weight:700;color:#000;margin-bottom:1rem">Ready to get started?</h2>
+  <p style="color:rgba(0,0,0,.7);font-size:1.1rem;margin-bottom:2rem;max-width:560px;margin-left:auto;margin-right:auto">
+    Create your free account and upload your first MRI scan today.
+  </p>
+  <a class="btn-primary" href="{{ url_for('register') }}"
+     style="background:#000;color:#00BCD4;font-size:1.05rem;padding:.875rem 2rem">
+    Create Free Account
+  </a>
+  <p style="margin-top:1rem;font-size:.85rem;color:rgba(0,0,0,.6)">
+    No credit card required. Free for educational use.
+  </p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00BCD4" stroke-width="2">
+          <path d="M9.5 2a6 6 0 0 1 4 10.58V20a2 2 0 0 1-4 0v-7.42A6 6 0 0 1 9.5 2z"/>
+        </svg>
+        NeuroScan AI
+      </div>
+      <div class="footer-tagline">AI-powered brain tumour analysis for education</div>
+    </div>
+    <div class="footer-links">
+      <a class="footer-link" href="/">Home</a>
+      <a class="footer-link" href="{{ url_for('about') }}">About</a>
+      <a class="footer-link" href="{{ url_for('register') }}">Register</a>
+      <a class="footer-link" href="{{ url_for('login') }}">Login</a>
+    </div>
+    <div class="footer-right">University Final-Year Project<br>2024</div>
+  </div>
+  <div class="footer-bottom">© 2024 NeuroScan AI · For educational use only</div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

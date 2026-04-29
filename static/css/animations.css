@@ -1,0 +1,75 @@
+/* animations.css — keyframes + utility animation classes */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes brainPulse {
+  0%, 100% { transform: scale(1);    opacity: .8; }
+  50%       { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes ringRotate {
+  from { transform: rotate(-90deg); }
+  to   { transform: rotate(270deg); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Utility classes ── */
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.fade-in-up.visible {
+  animation: fadeInUp .6s ease forwards;
+}
+
+/* Stagger delays */
+.stagger-1 { animation-delay: .1s; }
+.stagger-2 { animation-delay: .2s; }
+.stagger-3 { animation-delay: .3s; }
+.stagger-4 { animation-delay: .4s; }
+.stagger-5 { animation-delay: .5s; }
+.stagger-6 { animation-delay: .6s; }
+
+.spin-slow  { animation: spin 8s linear infinite; }
+.bounce     { animation: bounce 2s ease-in-out infinite; }
+.pulse      { animation: pulse 2s ease-in-out infinite; }
+.fade-in    { animation: fadeIn .5s ease forwards; }
+.slide-in-left { animation: slideInLeft .5s ease forwards; }

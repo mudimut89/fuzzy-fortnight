@@ -1,0 +1,12 @@
+{
+  "dice": 0.0,
+  "iou": 0.0,
+  "sensitivity": 0.0,
+  "specificity": 0.9998598992952376,
+  "precision": 0.0,
+  "accuracy": 0.972532366762064,
+  "true_positives": 0,
+  "true_negatives": 3218662,
+  "false_positives": 451,
+  "false_negatives": 90455
+}
