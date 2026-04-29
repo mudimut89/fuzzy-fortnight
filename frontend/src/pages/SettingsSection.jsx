@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { Card, Btn, Divider, FieldRow } from '../components/UI'
+import { IconCheckCircle } from '../components/Icons'
 
 export default function SettingsSection({ onLogout }) {
   const { user } = useAuth()
@@ -80,7 +81,11 @@ export default function SettingsSection({ onLogout }) {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <Btn onClick={handleSave}>Save changes</Btn>
-          {saved && <span style={{ fontSize: 13, color: 'var(--green)' }}>✓ Saved</span>}
+          {saved && (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13, color: 'var(--green)' }}>
+              <IconCheckCircle w={14} h={14} c="var(--green)" /> Saved
+            </span>
+          )}
         </div>
       </Card>
 
