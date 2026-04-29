@@ -9,27 +9,35 @@ import DashboardPage from './pages/DashboardPage'
 function AppInner() {
   const { logout } = useAuth()
 
-  // If a token is already stored from a previous session, go straight to dashboard.
-  // Otherwise show the landing page (not the login form).
-  const [page, setPage] = useState(() => {
-    try {
-      return localStorage.getItem('medseg_token') ? 'dashboard' : 'landing'
-    } catch {
-      return 'landing'
-    }
-  })
+  // Always start at the landing page. Dashboard is only reachable after
+  // an explicit login or register action — the stored token is used for
+  // API calls only, never to skip authentication.
+  const [page, setPage] = useState('landing')
 
   const handleLogout = () => {
     logout()
     setPage('landing')
   }
 
-  if (page === 'landing')   return <LandingPage  onNavigate={setPage} />
-  if (page === 'login')     return <LoginPage    onNavigate={setPage} />
-  if (page === 'register')  return <RegisterPage onNavigate={setPage} />
-  if (page === 'forgot')    return <ForgotPage   onNavigate={setPage} />
+  // Guard: if anything tries to render 'dashboard' without a token, redirect to login
+  const navigate = (target) => {
+    if (target === 'dashboard') {
+      try {
+        if (!localStorage.getItem('medseg_token')) {
+          setPage('login')
+          return
+        }
+      } catch { /* ignore */ }
+    }
+    setPage(target)
+  }
+
+  if (page === 'landing')   return <LandingPage  onNavigate={navigate} />
+  if (page === 'login')     return <LoginPage    onNavigate={navigate} />
+  if (page === 'register')  return <RegisterPage onNavigate={navigate} />
+  if (page === 'forgot')    return <ForgotPage   onNavigate={navigate} />
   if (page === 'dashboard') return <DashboardPage onLogout={handleLogout} />
-  return <LandingPage onNavigate={setPage} />
+  return <LandingPage onNavigate={navigate} />
 }
 
 export default function App() {
