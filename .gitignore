@@ -66,6 +66,13 @@ Thumbs.db
 *.log
 *.csv
 
+# Python runtime extras (Tcl/Tk, man pages)
+share/
+tcl/
+
+# Dataset metadata
+*.tsv
+
 # Frontend
 frontend/node_modules/
 frontend/dist/
